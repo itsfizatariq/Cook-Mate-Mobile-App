@@ -1,0 +1,310 @@
+import 'models.dart';
+
+const List<String> cookingDays = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
+const List<String> cookingMeals = ['Breakfast', 'Lunch', 'Dinner'];
+
+const List<String> recipeCategories = [
+  'Breakfast',
+  'Lunch',
+  'Dinner',
+  'Snack',
+  'Dessert',
+];
+
+const List<String> recipeLevels = ['Easy', 'Medium', 'Hard'];
+
+const String appIconAsset = 'assets/images/cookmate-icon.svg';
+const String placeholderAsset = 'assets/images/placeholder.png';
+const String heroPhotoAsset = 'assets/hero-food.webp';
+
+const List<Recipe> seedRecipes = [
+  Recipe(
+    id: 'biryani',
+    image: 'images/biryani.jpg',
+    imageAlt: 'Chicken biryani with rice, chicken pieces and mint',
+    title: 'Chicken Biryani',
+    category: 'Dinner',
+    time: 50,
+    level: 'Medium',
+    servings: 4,
+    emoji: '🍛',
+    ingredients: [
+      '2 cups basmati rice',
+      '500 g chicken',
+      '2 onions',
+      '2 tomatoes',
+      '2 tbsp oil',
+      '1 tbsp biryani masala',
+    ],
+    steps: [
+      'Rinse and soak the rice for 20 minutes.',
+      'Fry sliced onions, then add chicken, tomatoes and spices. Cook chicken thoroughly.',
+      'Parboil rice and layer over the chicken.',
+      'Cover and steam on low heat until rice is tender.',
+    ],
+  ),
+  Recipe(
+    id: 'pasta',
+    image: 'images/pasta.jpg',
+    imageAlt: 'Penne pasta in creamy tomato sauce',
+    title: 'Creamy Tomato Pasta',
+    category: 'Dinner',
+    time: 25,
+    level: 'Easy',
+    servings: 2,
+    emoji: '🍝',
+    ingredients: [
+      '200 g pasta',
+      '2 tomatoes',
+      '100 ml cream',
+      '2 cloves garlic',
+      '1 tbsp oil',
+    ],
+    steps: [
+      'Boil pasta according to packet directions.',
+      'Sauté garlic and tomatoes in oil.',
+      'Stir in cream and simmer.',
+      'Toss with cooked pasta and serve.',
+    ],
+  ),
+  Recipe(
+    id: 'pancakes',
+    image: 'images/pancakes.jpg',
+    imageAlt: 'Stack of pancakes with berries and syrup',
+    title: 'Fluffy Pancakes',
+    category: 'Breakfast',
+    time: 20,
+    level: 'Easy',
+    servings: 2,
+    emoji: '🥞',
+    ingredients: [
+      '1 cup flour',
+      '1 cup milk',
+      '1 egg',
+      '1 tsp baking powder',
+      '1 tbsp sugar',
+    ],
+    steps: [
+      'Whisk the dry ingredients.',
+      'Add milk and egg and mix gently.',
+      'Pour small portions onto a warm pan.',
+      'Flip when bubbles appear and cook until golden.',
+    ],
+  ),
+  Recipe(
+    id: 'salad',
+    image: 'images/chickpea-salad.jpg',
+    imageAlt: 'Chickpea salad with cucumber, peppers and lemon',
+    title: 'Garden Chickpea Salad',
+    category: 'Lunch',
+    time: 15,
+    level: 'Easy',
+    servings: 2,
+    emoji: '🥗',
+    ingredients: [
+      '1 cup chickpeas',
+      '1 cucumber',
+      '2 tomatoes',
+      '1 lemon',
+      '1 tbsp olive oil',
+    ],
+    steps: [
+      'Rinse cooked chickpeas.',
+      'Chop cucumber and tomatoes.',
+      'Mix everything with lemon juice and olive oil.',
+    ],
+  ),
+  Recipe(
+    id: 'karahi',
+    image: 'images/karahi.jpg',
+    imageAlt: 'Chicken karahi garnished with ginger and green chillies',
+    title: 'Chicken Karahi',
+    category: 'Dinner',
+    time: 40,
+    level: 'Medium',
+    servings: 4,
+    emoji: '🍲',
+    ingredients: [
+      '500 g chicken',
+      '4 tomatoes',
+      '2 cloves garlic',
+      '2 tbsp oil',
+      '1 tsp cumin',
+    ],
+    steps: [
+      'Heat oil and sauté garlic.',
+      'Add chicken and cook until browned.',
+      'Add tomatoes and cumin; simmer until chicken is cooked through.',
+    ],
+  ),
+  Recipe(
+    id: 'omelette',
+    image: 'images/omelette.jpg',
+    imageAlt: 'Folded herb omelette on a white plate',
+    title: 'Herb Omelette',
+    category: 'Breakfast',
+    time: 10,
+    level: 'Easy',
+    servings: 1,
+    emoji: '🍳',
+    ingredients: ['2 eggs', '1 onion', '1 tbsp oil', '1 tbsp coriander'],
+    steps: [
+      'Whisk eggs with chopped onion and coriander.',
+      'Heat oil in a pan.',
+      'Cook eggs until set, fold and serve.',
+    ],
+  ),
+  Recipe(
+    id: 'sandwich',
+    image: 'images/sandwich.jpg',
+    imageAlt: 'Whole grain sandwich filled with colourful vegetables',
+    title: 'Crunchy Veggie Sandwich',
+    category: 'Lunch',
+    time: 10,
+    level: 'Easy',
+    servings: 1,
+    emoji: '🥪',
+    ingredients: [
+      '2 slices bread',
+      '1 cucumber',
+      '1 tomato',
+      '2 slices cheese',
+    ],
+    steps: [
+      'Slice the vegetables.',
+      'Layer cheese and vegetables between bread.',
+      'Toast if desired.',
+    ],
+  ),
+  Recipe(
+    id: 'fruit',
+    image: 'images/fruit-bowl.jpg',
+    imageAlt: 'Bowl of fresh mixed fruit and berries',
+    title: 'Fresh Fruit Bowl',
+    category: 'Snack',
+    time: 10,
+    level: 'Easy',
+    servings: 2,
+    emoji: '🍓',
+    ingredients: ['1 apple', '1 banana', '1 orange', '1 tsp honey'],
+    steps: [
+      'Wash and chop fruit.',
+      'Combine in a bowl and drizzle with honey.',
+    ],
+  ),
+  Recipe(
+    id: 'rice',
+    image: 'images/fried-rice.jpg',
+    imageAlt: 'Vegetable fried rice with carrots and spring onions',
+    title: 'Vegetable Fried Rice',
+    category: 'Lunch',
+    time: 25,
+    level: 'Easy',
+    servings: 2,
+    emoji: '🍚',
+    ingredients: [
+      '2 cups cooked rice',
+      '1 carrot',
+      '2 eggs',
+      '1 tbsp oil',
+      '1 tbsp soy sauce',
+    ],
+    steps: [
+      'Chop carrot and stir-fry in oil.',
+      'Add eggs and scramble until set.',
+      'Add rice and soy sauce and heat thoroughly.',
+    ],
+  ),
+  Recipe(
+    id: 'cake',
+    image: 'images/mug-cake.jpg',
+    imageAlt: 'Chocolate mug cake topped with cream and chocolate chips',
+    title: 'Chocolate Mug Cake',
+    category: 'Dessert',
+    time: 8,
+    level: 'Easy',
+    servings: 1,
+    emoji: '🍫',
+    ingredients: [
+      '4 tbsp flour',
+      '2 tbsp cocoa',
+      '2 tbsp sugar',
+      '3 tbsp milk',
+      '1 tbsp oil',
+    ],
+    steps: [
+      'Mix ingredients in a microwave-safe mug.',
+      'Microwave until the cake is set, checking frequently.',
+      'Cool slightly before eating.',
+    ],
+  ),
+  Recipe(
+    id: 'wrap',
+    image: 'images/wrap.jpg',
+    imageAlt: 'Sliced vegetable wraps with colourful fillings',
+    title: 'Hummus Veggie Wrap',
+    category: 'Lunch',
+    time: 15,
+    level: 'Easy',
+    servings: 1,
+    emoji: '🌯',
+    ingredients: ['1 tortilla', '3 tbsp hummus', '1 carrot', '1 cucumber'],
+    steps: [
+      'Spread hummus on tortilla.',
+      'Add sliced vegetables.',
+      'Roll tightly and slice.',
+    ],
+  ),
+  Recipe(
+    id: 'oats',
+    image: 'images/oats.jpg',
+    imageAlt: 'Overnight oats topped with banana and cinnamon',
+    title: 'Banana Overnight Oats',
+    category: 'Breakfast',
+    time: 10,
+    level: 'Easy',
+    servings: 1,
+    emoji: '🥣',
+    ingredients: ['1 cup oats', '1 cup milk', '1 banana', '1 tsp honey'],
+    steps: [
+      'Mix oats and milk in a jar.',
+      'Refrigerate overnight.',
+      'Top with banana and honey.',
+    ],
+  ),
+];
+
+const String aboutCopy =
+    'CookMate is your everyday cooking companion that helps you discover and share recipes, plan weekly meals, and create shopping lists with ease.';
+
+const List<List<String>> helpFaqs = [
+  [
+    'How do I save a recipe?',
+    'Open a recipe and select Save. Find it again on the Saved Recipes page.',
+  ],
+  [
+    'How do I plan meals?',
+    'Open Meal Planner and select a recipe for any day and meal, or add it directly from Recipe Details.',
+  ],
+  [
+    'How is the shopping list created?',
+    'It uses ingredients from every planned recipe. Comparable ingredient quantities are combined; different units are kept separate. Increased quantities are marked for review.',
+  ],
+  [
+    'Can I share my recipe with friends?',
+    'This local prototype saves your recipe on this browser only. Online sharing would require a server.',
+  ],
+  [
+    'Where is my data stored?',
+    'CookMate is a demo that stores data in this browser using localStorage. Each account and guest has separate personal data. Published recipes are visible to everyone using this browser. Demo passwords are stored as hashes, not plain text. This is not secure production authentication; do not use a real password or sensitive information. Clearing browser data removes your data.',
+  ],
+];

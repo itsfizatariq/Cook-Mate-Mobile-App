@@ -1,0 +1,8 @@
+#include "Generated.xcconfig"
+
+// Build only for the Mac running the simulator. Xcode 27 lipo rejects
+// Flutter's check when the simulator framework is verified for two CPUs.
+COOKMATE_SIM_ARCH_arm64 = arm64
+COOKMATE_SIM_ARCH_arm64e = arm64
+COOKMATE_SIM_ARCH_x86_64 = x86_64
+ARCHS[sdk=iphonesimulator*] = $(COOKMATE_SIM_ARCH_$(NATIVE_ARCH_ACTUAL))

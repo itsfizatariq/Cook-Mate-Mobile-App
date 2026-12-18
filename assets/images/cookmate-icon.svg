@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132 36 86 80" width="86" height="80">
+  <title>CookMate chef hat</title>
+  <g fill="#A8432E">
+    <circle cx="154" cy="73" r="18"/>
+    <circle cx="175" cy="62" r="23"/>
+    <circle cx="196" cy="73" r="18"/>
+    <rect x="154" y="72" width="42" height="26"/>
+    <rect x="154" y="103" width="42" height="9" rx="3"/>
+  </g>
+</svg>
